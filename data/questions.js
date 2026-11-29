@@ -251,38 +251,38 @@ const TIE_BREAKER_QUESTIONS = [
  */
 
 function shuffleAnswers(question) {
-    // Ghép đáp án với trạng thái đúng/sai
-    const answerList = question.answers.map((answer, index) => ({
-        text: answer,
-        isCorrect: index === question.correctAnswer
-    }));
+  // Ghép đáp án với trạng thái đúng/sai
+  const answerList = question.answers.map((answer, index) => ({
+    text: answer,
+    isCorrect: index === question.correctAnswer
+  }));
 
-    // Xáo trộn Fisher-Yates
-    for (let i = answerList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+  // Xáo trộn Fisher-Yates
+  for (let i = answerList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
 
-        [answerList[i], answerList[j]] =
-        [answerList[j], answerList[i]];
-    }
+    [answerList[i], answerList[j]] =
+      [answerList[j], answerList[i]];
+  }
 
-    // Cập nhật danh sách đáp án
-    question.answers = answerList.map(item => item.text);
+  // Cập nhật danh sách đáp án
+  question.answers = answerList.map(item => item.text);
 
-    // Cập nhật vị trí đáp án đúng
-    question.correctAnswer = answerList.findIndex(
-        item => item.isCorrect
-    );
+  // Cập nhật vị trí đáp án đúng
+  question.correctAnswer = answerList.findIndex(
+    item => item.isCorrect
+  );
 
-    return question;
+  return question;
 }
 
 // Xáo trộn toàn bộ câu hỏi chính
 QUESTIONS.forEach(question => {
-    shuffleAnswers(question);
+  shuffleAnswers(question);
 });
 
 // Xáo trộn toàn bộ câu hỏi phụ
 TIE_BREAKER_QUESTIONS.forEach(question => {
-    shuffleAnswers(question);
+  shuffleAnswers(question);
 });
 
